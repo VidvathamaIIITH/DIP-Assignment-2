@@ -8,3 +8,5 @@ __pycache__/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+*.blg
+report/latex_long/

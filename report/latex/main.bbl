@@ -1,0 +1,177 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{12}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Cannon(1976)]%
+        {cannon1976}
+\bibfield{author}{\bibinfo{person}{Michael Cannon}.}
+  \bibinfo{year}{1976}\natexlab{}.
+\newblock \showarticletitle{Blind Deconvolution of Spatially Invariant Image
+  Blurs with Phase}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Acoustics, Speech, and
+  Signal Processing}} \bibinfo{volume}{24}, \bibinfo{number}{1}
+  (\bibinfo{year}{1976}), \bibinfo{pages}{58--63}.
+\newblock
+
+
+\bibitem[Donoho and Johnstone(1994)]%
+        {donoho1994}
+\bibfield{author}{\bibinfo{person}{David~L. Donoho} {and}
+  \bibinfo{person}{Iain~M. Johnstone}.} \bibinfo{year}{1994}\natexlab{}.
+\newblock \showarticletitle{Ideal Spatial Adaptation by Wavelet Shrinkage}.
+\newblock \bibinfo{journal}{\emph{Biometrika}} \bibinfo{volume}{81},
+  \bibinfo{number}{3} (\bibinfo{year}{1994}), \bibinfo{pages}{425--455}.
+\newblock
+
+
+\bibitem[Foi et~al\mbox{.}(2008)]%
+        {foi2008}
+\bibfield{author}{\bibinfo{person}{Alessandro Foi}, \bibinfo{person}{Mejdi
+  Trimeche}, \bibinfo{person}{Vladimir Katkovnik}, {and} \bibinfo{person}{Karen
+  Egiazarian}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{Practical {P}oissonian-{G}aussian Noise Modeling
+  and Fitting for Single-Image Raw-Data}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Image Processing}}
+  \bibinfo{volume}{17}, \bibinfo{number}{10} (\bibinfo{year}{2008}),
+  \bibinfo{pages}{1737--1754}.
+\newblock
+
+
+\bibitem[Gonzalez and Woods(2008)]%
+        {gonzalez2008}
+\bibfield{author}{\bibinfo{person}{Rafael~C. Gonzalez} {and}
+  \bibinfo{person}{Richard~E. Woods}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Digital Image Processing}
+  (\bibinfo{edition}{3rd} ed.)}.
+\newblock \bibinfo{publisher}{Pearson Prentice Hall}, \bibinfo{address}{Upper
+  Saddle River, NJ}.
+\newblock
+
+
+\bibitem[Kuwahara et~al\mbox{.}(1976)]%
+        {kuwahara1976}
+\bibfield{author}{\bibinfo{person}{M. Kuwahara}, \bibinfo{person}{K.
+  Hachimura}, \bibinfo{person}{S. Eiho}, {and} \bibinfo{person}{M. Kinoshita}.}
+  \bibinfo{year}{1976}\natexlab{}.
+\newblock \showarticletitle{Processing of {RI}-Angiocardiographic Images}.
+\newblock In \bibinfo{booktitle}{\emph{Digital Processing of Biomedical
+  Images}}, \bibfield{editor}{\bibinfo{person}{K.~Preston} {and}
+  \bibinfo{person}{M.~Onoe}} (Eds.). \bibinfo{publisher}{Plenum Press},
+  \bibinfo{address}{New York}, \bibinfo{pages}{187--202}.
+\newblock
+
+
+\bibitem[Oppenheim and Lim(1981)]%
+        {oppenheim1981}
+\bibfield{author}{\bibinfo{person}{Alan~V. Oppenheim} {and}
+  \bibinfo{person}{Jae~S. Lim}.} \bibinfo{year}{1981}\natexlab{}.
+\newblock \showarticletitle{The Importance of Phase in Signals}.
+\newblock \bibinfo{journal}{\emph{Proc. IEEE}} \bibinfo{volume}{69},
+  \bibinfo{number}{5} (\bibinfo{year}{1981}), \bibinfo{pages}{529--541}.
+\newblock
+
+
+\bibitem[Papari et~al\mbox{.}(2007)]%
+        {papari2007}
+\bibfield{author}{\bibinfo{person}{Giuseppe Papari}, \bibinfo{person}{Nicolai
+  Petkov}, {and} \bibinfo{person}{Patrizio Campisi}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Artistic Edge and Corner Enhancing Smoothing}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Image Processing}}
+  \bibinfo{volume}{16}, \bibinfo{number}{10} (\bibinfo{year}{2007}),
+  \bibinfo{pages}{2449--2462}.
+\newblock
+
+
+\bibitem[Stockham(1972)]%
+        {stockham1972}
+\bibfield{author}{\bibinfo{person}{Thomas~G. Stockham}.}
+  \bibinfo{year}{1972}\natexlab{}.
+\newblock \showarticletitle{Image Processing in the Context of a Visual Model}.
+\newblock \bibinfo{journal}{\emph{Proc. IEEE}} \bibinfo{volume}{60},
+  \bibinfo{number}{7} (\bibinfo{year}{1972}), \bibinfo{pages}{828--842}.
+\newblock
+
+
+\bibitem[Tomasi and Manduchi(1998)]%
+        {tomasi1998}
+\bibfield{author}{\bibinfo{person}{Carlo Tomasi} {and} \bibinfo{person}{Roberto
+  Manduchi}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{Bilateral Filtering for Gray and Color Images}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the Sixth International Conference
+  on Computer Vision (ICCV)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Bombay, India}, \bibinfo{pages}{839--846}.
+\newblock
+
+
+\bibitem[Wang et~al\mbox{.}(2004)]%
+        {wang2004}
+\bibfield{author}{\bibinfo{person}{Zhou Wang}, \bibinfo{person}{Alan~C. Bovik},
+  \bibinfo{person}{Hamid~R. Sheikh}, {and} \bibinfo{person}{Eero~P.
+  Simoncelli}.} \bibinfo{year}{2004}\natexlab{}.
+\newblock \showarticletitle{Image Quality Assessment: From Error Visibility to
+  Structural Similarity}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Image Processing}}
+  \bibinfo{volume}{13}, \bibinfo{number}{4} (\bibinfo{year}{2004}),
+  \bibinfo{pages}{600--612}.
+\newblock
+
+
+\bibitem[Welch(1967)]%
+        {welch1967}
+\bibfield{author}{\bibinfo{person}{Peter~D. Welch}.}
+  \bibinfo{year}{1967}\natexlab{}.
+\newblock \showarticletitle{The Use of Fast {F}ourier Transform for the
+  Estimation of Power Spectra: A Method Based on Time Averaging over Short,
+  Modified Periodograms}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Audio and
+  Electroacoustics}} \bibinfo{volume}{15}, \bibinfo{number}{2}
+  (\bibinfo{year}{1967}), \bibinfo{pages}{70--73}.
+\newblock
+
+
+\bibitem[Wiener(1949)]%
+        {wiener1949}
+\bibfield{author}{\bibinfo{person}{Norbert Wiener}.}
+  \bibinfo{year}{1949}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Extrapolation, Interpolation, and Smoothing
+  of Stationary Time Series}}.
+\newblock \bibinfo{publisher}{MIT Press}, \bibinfo{address}{Cambridge, MA}.
+\newblock
+
+
+\end{thebibliography}

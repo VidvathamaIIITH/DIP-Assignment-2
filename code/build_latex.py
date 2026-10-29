@@ -1,4 +1,6 @@
-"""Build the LaTeX version of the report: report/latex/{main.tex, sections/*.tex, figs/*}.
+"""Build the long-form LaTeX version of the report: report/latex_long/{main.tex, sections/*.tex}, with the
+figures converted into report/latex/figs/ (shared with the hand-maintained ACM report in report/latex/,
+which this script never overwrites).
 
 Sources are the same section files as build_report.py (Markdown with $...$ maths). Every table is copied
 from the tables.md / tables_real.md files written by the experiment scripts, so every number in the LaTeX
@@ -6,7 +8,7 @@ report comes from the code. The converter handles the Markdown subset used in th
 paragraphs, nested lists, pipe tables, images + caption lines, block quotes, fenced code, display/inline maths,
 bold/italic/code spans and links. Figures/tables are numbered per problem; manual references such as
 'Fig. 5.4' or 'Table 5.1' are turned into \\ref so the numbering is always consistent.
-Compile with:  cd report/latex && pdflatex main && pdflatex main
+Compile with:  cd report/latex_long && pdflatex main && pdflatex main
 """
 import os
 import re
@@ -18,9 +20,10 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 REP = os.path.join(ROOT, 'report')
 SEC = os.path.join(REP, 'sections')
-LTX = os.path.join(REP, 'latex')
+LTX = os.path.join(REP, 'latex_long')
+FIGS = os.path.join(REP, 'latex', 'figs')
 os.makedirs(os.path.join(LTX, 'sections'), exist_ok=True)
-os.makedirs(os.path.join(LTX, 'figs'), exist_ok=True)
+os.makedirs(FIGS, exist_ok=True)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -153,13 +156,13 @@ def inline(s, ph):
 def fig_file(rel):
     src = os.path.normpath(os.path.join(REP, rel))
     name = rel.replace('../outputs/', '').replace('/', '_').rsplit('.', 1)[0] + '.jpg'
-    dst = os.path.join(LTX, 'figs', name)
+    dst = os.path.join(FIGS, name)
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
         im = Image.open(src).convert('RGB')
         if im.width > 2000:
             im = im.resize((2000, round(im.height * 2000 / im.width)), Image.LANCZOS)
         im.save(dst, quality=92, optimize=True)
-    return 'figs/' + name
+    return '../latex/figs/' + name
 
 
 CAPRE = re.compile(r'^(?:Fig(?:ure)?\.?)\s+(\d+\.\d+[a-z]?)\s*[—:.\-–]+\s*')

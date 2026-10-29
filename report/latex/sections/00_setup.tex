@@ -1,0 +1,63 @@
+\section*{Setup and Conventions}
+\addcontentsline{toc}{section}{Setup and Conventions}
+
+\paragraph{Machine.} Every number in this report was produced on the machine in Table~\ref{tab:machine}.
+
+\begin{table}[h]
+\caption{Machine and software.}\label{tab:machine}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+CPU & AMD Ryzen 5 5600H with Radeon Graphics (6 cores / 12 threads)\\
+RAM & 15.41 GiB usable (16 GB installed)\\
+OS & Windows 11 (10.0.26200)\\
+Python / NumPy & 3.11.9 / \textbf{2.3.3}\\
+Checking only & SciPy 1.16.2, scikit-image 0.26.0\\
+Other & Matplotlib, Pillow (I/O and plots); \code{scipy.\allowbreak{}special.\allowbreak{}sici} for Si\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{From-scratch rule and code organisation.} \code{code/\allowbreak{}common.\allowbreak{}py} contains the shared building blocks: the
+DFT matrix and 2-D DFT, direct circular and linear convolution, \code{make\_\allowbreak{}filter}, the padded frequency-domain pipeline,
+separable Gaussian blur, PSNR, SSIM~\cite{wang2004}, the bilateral filter, Kuwahara (integral images), soft-Kuwahara,
+histogram equalisation, local standard deviation and connected-component labelling. All of them are NumPy array
+arithmetic; \code{numpy.\allowbreak{}fft} is used for transforms wherever the assignment allows it. \code{scipy.\allowbreak{}ndimage},
+\code{scipy.\allowbreak{}signal} and \code{skimage} are called only to check results: our SSIM matches \code{skimage} to $10^{-16}$,
+our Gaussian blur matches \code{ndimage.\allowbreak{}gaussian\_\allowbreak{}filter} to $10^{-13}$ and the integral-image Kuwahara matches a
+naive loop to $10^{-12}$. There is one script per problem (\code{p1.\allowbreak{}py}--\code{p6.\allowbreak{}py}), plus \code{p5\_\allowbreak{}real.\allowbreak{}py} and
+\code{p6\_\allowbreak{}real.\allowbreak{}py} for the real photographs. Each script writes its figures, \code{results.\allowbreak{}json} and \code{tables.\allowbreak{}md}
+to \code{outputs/\allowbreak{}P$k$/\allowbreak{}}; every table in this report is copied from those files.
+
+\paragraph{Code and data availability.} The complete code, input data, generated outputs and the LaTeX source of this
+report are in the repository \url{\repo}. To reproduce: \code{cd code}; run \code{p1.\allowbreak{}py} \ldots{} \code{p6.\allowbreak{}py},
+\code{p5\_\allowbreak{}real.\allowbreak{}py} and \code{p6\_\allowbreak{}real.\allowbreak{}py}; then compile \code{report/\allowbreak{}latex/\allowbreak{}main.\allowbreak{}tex}.
+
+\paragraph{Data.} Table~\ref{tab:data} lists the inputs.
+
+\begin{table}[h]
+\caption{Input images.}\label{tab:data}
+\footnotesize
+\begin{tabular}{@{}p{0.08\columnwidth}>{\raggedright\arraybackslash}p{0.40\columnwidth}>{\raggedright\arraybackslash}p{0.42\columnwidth}@{}}
+\toprule
+Prob. & File & Provenance\\
+\midrule
+1, 2 & \code{data/\allowbreak{}test\_\allowbreak{}image\_\allowbreak{}512.\allowbreak{}png}, \code{data/\allowbreak{}cameraman.\allowbreak{}tif} & Fig.~1 of the assignment PDF, extracted losslessly (512$\times$512, 8-bit)\\
+2 & \code{characters\_\allowbreak{}test\_\allowbreak{}pattern.\allowbreak{}tif}, \code{text\_\allowbreak{}gaps.\allowbreak{}tif}, \code{thumb\_\allowbreak{}print.\allowbreak{}tif} & Gonzalez \& Woods~\cite{gonzalez2008} Fig0441(a) (688$\times$688), Fig0419(a) (444$\times$508), Fig0457(a) (962$\times$1026)\\
+3 & \code{Q3/\allowbreak{}tunnel\_\allowbreak{}image.\allowbreak{}jpg} & provided (3000$\times$3644 RGB)\\
+4 & \code{data/\allowbreak{}p4\_\allowbreak{}ground\_\allowbreak{}truth.\allowbreak{}png} & Fig.~2 of the assignment PDF (512$\times$512)\\
+5, 6 & \code{Q5,6/\allowbreak{}reference\_\allowbreak{}image.\allowbreak{}jpg} & provided (3072$\times$2048 RGB)\\
+5.2 & \code{data/\allowbreak{}my\_\allowbreak{}noisy\_\allowbreak{}photo.\allowbreak{}jpg} & real noisy photo (325$\times$325 grey JPEG, no EXIF)\\
+6.4 & \code{data/\allowbreak{}my\_\allowbreak{}motion\_\allowbreak{}blur.\allowbreak{}jpg} & real motion-blurred photo (640$\times$427 RGB JPEG)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interpretations.}
+(i)~Problem~7 (lens distortion, 10 marks) appears in the marks table, but the assignment PDF contains no statement for
+it (Section~\ref{sec:p7}).
+(ii)~The dated predictions of \S1.2 and \S2.2 were written on 2026-10-08 into \code{predictions/\allowbreak{}} before the
+corresponding experiment code existed; the file timestamps are the record.
+(iii)~Problem~4 refers to ``Sections 2.1, 2.2, 2.3''; these are read as 4.1, 4.2 and 4.3.
+(iv)~The Problem~3 image is processed at 4$\times$4 and the Problem~5/6 reference at 2$\times$2 block-mean resolution;
+the 5/6 reference stays $\geq$1024$\times$1024 as required.
